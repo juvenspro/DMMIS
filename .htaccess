@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(md|sql|json|test\.js)$">
+Require all denied
+</FilesMatch>
