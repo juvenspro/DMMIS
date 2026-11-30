@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');const f=require('../assets/finance.js');
+const a={id:1,opening:100000},b={id:2,opening:0};
+const tx=[{type:'income',account_id:1,amount:50000,interest:0},{type:'expense',account_id:1,amount:10000,interest:0},{type:'personal',account_id:1,amount:5000,interest:0},{type:'transfer',account_id:1,to_account_id:2,amount:20000,interest:0},{type:'borrow',account_id:1,loan_id:1,amount:100000,interest:0},{type:'repay',account_id:1,loan_id:1,amount:22000,principal:20000,interest:2000},{type:'lend',account_id:2,loan_id:2,amount:10000,interest:0},{type:'collect',account_id:2,loan_id:2,amount:5500,principal:5000,interest:500}];
+assert.equal(f.balance(a,tx),193000);assert.equal(f.balance(b,tx),15500);
+assert.deepEqual(f.totals(tx),{income:50500,expenses:12000,personal:5000});
+assert.deepEqual(f.remaining({id:1,principal:100000,interest:10000},tx),{principal:80000,interest:8000,total:88000});
+assert.deepEqual(f.remaining({id:2,principal:10000,interest:1000},tx),{principal:5000,interest:500,total:5500});
+assert.equal(f.cashEffect(tx[3],1)+f.cashEffect(tx[3],2),0);
+assert.equal(f.balance(a,tx.filter(t=>t.type!=='income')),143000);
+const rent={type:'rent',account_id:1,amount:6000,interest:0};assert.equal(f.totals([rent]).income,6000);
+console.log('8 financial checks passed: balances, transfers, debt principal, interest, rent and deletion recalculation.');
